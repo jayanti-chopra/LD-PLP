@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Product Listing Page
 
-## Getting Started
+A responsive product listing page built with Next.js, React, TypeScript, Tailwind CSS, and the [Fake Store API](https://fakestoreapi.com/).
 
-First, run the development server:
+## Run locally
+
+Requirements: Node.js and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Useful checks:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Implemented features
 
-To learn more about Next.js, take a look at the following resources:
+- Responsive product grid with reusable product tiles.
+- Product image, title, category, price, rating, and presentational Add to Cart button.
+- Category filtering with explicit Apply and Clear actions.
+- Loading skeletons, retryable API errors, empty results, and accessible result announcements.
+- Infinite scrolling using `IntersectionObserver`, with client-side batching and product ID deduplication.
+- Configuration-driven full-width rich content with responsive row placement and an end-of-list fallback.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architecture
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `lib/api.ts` contains typed Fake Store API access and product deduplication.
+- `components/product-listing.tsx` owns catalogue loading, filters, visible product batching, and infinite scrolling.
+- `components/product-grid.tsx` calculates responsive column counts and inserts rich content at configured rows.
+- `components/rich-content.tsx` provides the component registry. New rich-content types can be added by registering a component and extending the configuration type.
+- `config/rich-content.ts` keeps content and insertion settings separate from grid rendering.
 
-## Deploy on Vercel
+The Fake Store API is loaded once in the browser. Filtering and infinite scrolling operate on the cached product list because the API does not provide the pagination needed for server-driven infinite scrolling.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## AI tools used
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+OpenAI Codex was used to assist with implementation, code review, and validation. No AI service is required at runtime.
+
+## Known limitations
+
+- Add to Cart is intentionally disabled; cart functionality is outside the assignment scope.
+- Products and categories depend on the availability of the public Fake Store API.
+- Filtering and batching are client-side, so this approach is intended for the small API dataset rather than a large production catalogue.
+- Rich content currently includes one promo/banner type; the registry is designed for additional types.

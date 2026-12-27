@@ -1,3 +1,17 @@
+# Project Guidelines
+
+- Follow Next.js App Router, React and TypeScript best practices.
+- Keep the architecture simple, reusable and maintainable.
+- Separate API integration, application logic and UI components.
+- Prefer local state and derived values where appropriate.
+- Avoid unnecessary dependencies, abstractions and optimizations.
+- Use proper TypeScript types and avoid unnecessary any.
+- Consider accessibility, responsive behavior and error handling.
+- Keep rich content configuration independent of grid rendering.
+- Implement changes incrementally and keep them easy to review.
+- Explain significant technical decisions and trade-offs.
+- Avoid features outside the assignment scope.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
